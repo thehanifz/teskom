@@ -1,0 +1,26 @@
+services:
+  testcomm:
+    build: .
+    container_name: testcomm-generator
+    restart: unless-stopped
+    ports:
+      - "8010:8010"
+    env_file:
+      - .env
+    volumes:
+      # Persist template jika diedit manual
+      - ./templates/docx:/app/templates/docx
+      # Static files bisa diedit tanpa rebuild
+      - ./static:/app/static
+      - ./templates/index.html:/app/templates/index.html
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

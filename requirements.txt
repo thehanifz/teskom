@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+gunicorn
+python-multipart
+jinja2
+docxtpl
+python-docx
+Pillow
+aiofiles
+python-dotenv
+
+# testing
+httpx

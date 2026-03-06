@@ -1,0 +1,41 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+tmp/
+*.docx
+requirements.lock
+.DS_Store
+
+# Secrets & Credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+*.secret
+*.secrets
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Uploads & Generated Files
+uploads/
+generated/
